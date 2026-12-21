@@ -1,0 +1,6 @@
+{
+  "name": "Frekans",
+  "description": "Canlı radyo istasyonlarını keşfet, favorilerine ekle ve kesintisiz dinle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

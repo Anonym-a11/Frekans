@@ -1,0 +1,143 @@
+<resources>
+    <string name="app_name">Frekans</string>
+
+    <!-- Navigation -->
+    <string name="nav_discover">Keşfet</string>
+    <string name="nav_browse">Kanallar</string>
+    <string name="nav_favorites">Favoriler</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Günaydın</string>
+    <string name="greeting_afternoon">İyi Günler</string>
+    <string name="greeting_evening">İyi Akşamlar</string>
+    <string name="greeting_night">İyi Geceler</string>
+
+    <!-- Home / Discover -->
+    <string name="hero_subtitle">Canlı yayınlar, tek dokunuşla yanında</string>
+    <string name="action_random_station">Rastgele Aç</string>
+    <string name="action_resume">Devam Et</string>
+    <string name="section_recent">Son Dinlenenler</string>
+    <string name="section_popular_tr">Popüler Türkiye Radyoları</string>
+    <string name="section_filtered_stations">Seçilen İstasyonlar</string>
+    <string name="section_global_stations">Dünya Radyoları</string>
+    <string name="search_hint">İstasyon, tür veya şehir ara…</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="refresh_stations">İstasyonları yenile</string>
+    <string name="settings_title">Ayarlar</string>
+
+    <!-- Browse -->
+    <string name="browse_title">Kanallar ve Türler</string>
+    <string name="region_turkey">Türkiye</string>
+    <string name="region_world">Dünya</string>
+    <string name="sort_popular">Popüler</string>
+    <string name="sort_votes">En Sevilen</string>
+    <string name="sort_quality">Yüksek Kalite</string>
+    <string name="section_genres">Ruh Haline Göre Keşfet</string>
+    <string name="section_results">Arama Sonuçları</string>
+    <string name="no_results_title">İstasyon bulunamadı</string>
+    <string name="no_results_body">Farklı bir isim, tür ya da şehir aramayı dene.</string>
+
+    <!-- Favorites & Library -->
+    <string name="favorites_title">Kitaplığım</string>
+    <string name="tab_favorites">Favoriler</string>
+    <string name="tab_history">Geçmiş</string>
+    <string name="tab_custom">Özel</string>
+    <string name="add_station_fab">Özel radyo ekle</string>
+    <string name="empty_favorites_title">Henüz favori radyo yok</string>
+    <string name="empty_favorites_body">Beğendiğin istasyonlardaki kalp simgesine dokunarak hızlı erişim listen oluşturabilirsin.</string>
+    <string name="empty_history_title">Dinleme geçmişin boş</string>
+    <string name="empty_history_body">Bir istasyon çalmaya başladığında son dinlenenler burada görünür.</string>
+    <string name="empty_custom_title">Kendi radyonu ekle</string>
+    <string name="empty_custom_body">Bildiğin bir canlı yayın bağlantısını (MP3, AAC veya HLS) ekleyerek hemen dinleyebilirsin.</string>
+    <string name="explore_button">Radyoları Keşfet</string>
+
+    <!-- Add Custom Station Dialog -->
+    <string name="dialog_add_station_title">Özel İstasyon Ekle</string>
+    <string name="label_station_name">İstasyon Adı</string>
+    <string name="label_stream_url">Yayın Bağlantısı (URL)</string>
+    <string name="label_station_genre">Tür (İsteğe bağlı)</string>
+    <string name="placeholder_stream_url">https://ornek.com/yayin.mp3</string>
+    <string name="error_station_name">Lütfen istasyon adını gir.</string>
+    <string name="error_stream_url">Geçerli bir http:// veya https:// bağlantısı gir.</string>
+    <string name="action_cancel">Vazgeç</string>
+    <string name="action_save">Ekle</string>
+    <string name="action_delete">Sil</string>
+
+    <!-- Playback -->
+    <string name="status_live">CANLI</string>
+    <string name="status_buffering">Bağlanıyor…</string>
+    <string name="status_paused">Duraklatıldı</string>
+    <string name="status_error">Yayın açılamadı</string>
+    <string name="action_play">Oynat</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_next">Sonraki istasyon</string>
+    <string name="action_previous">Önceki istasyon</string>
+    <string name="action_retry">Tekrar dene</string>
+    <string name="action_favorite_add">Favorilere ekle</string>
+    <string name="action_favorite_remove">Favorilerden çıkar</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_close_player">Oynatıcıyı küçült</string>
+    <string name="share_text">%1$s radyosunu Frekans ile dinliyorum: %2$s</string>
+    <string name="now_playing_label">ŞİMDİ ÇALIYOR</string>
+    <string name="tuner_hint">Frekans kadranını kaydırarak kanal değiştir</string>
+    <string name="volume_label">Ses Düzeyi</string>
+
+    <!-- Sleep Timer -->
+    <string name="sleep_timer_title">Uyku Zamanlayıcısı</string>
+    <string name="sleep_timer_label">Zamanlayıcı</string>
+    <string name="sleep_timer_off">Kapalı</string>
+    <string name="sleep_timer_minutes">%1$d dk</string>
+    <string name="sleep_timer_cancel">Zamanlayıcıyı Kapat</string>
+    <string name="sleep_timer_remaining">%1$s kaldı</string>
+    <string name="sleep_timer_set_toast">Uyku zamanlayıcısı %1$d dakika olarak ayarlandı</string>
+
+    <!-- Settings Dialog -->
+    <string name="setting_high_quality">Yüksek Kalite Önceliği</string>
+    <string name="setting_high_quality_desc">128 kbps ve üzeri yayınları öne çıkar</string>
+    <string name="setting_country_default">Varsayılan Bölge</string>
+    <string name="setting_about_title">Frekans Hakkında</string>
+    <string name="setting_about_body">Frekans, Radio Browser açık dizini üzerinden Türkiye ve dünyadan canlı radyo yayınlarını ücretsiz ve reklamsız sunar.</string>
+    <string name="action_done">Tamam</string>
+
+    <!-- Errors & Network -->
+    <string name="error_loading_stations">İstasyonlar yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</string>
+    <string name="loading_stations">Canlı istasyonlar aranıyor…</string>
+    <string name="retry_button">Tekrar Dene</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_hero_image">Analog radyo stüdyosu</string>
+    <string name="cd_station_logo">İstasyon logosu</string>
+    <string name="cd_empty_illustration">Radyo simgesi</string>
+
+    <!-- Navigation: Assistant -->
+    <string name="nav_assistant">Asistan</string>
+
+    <!-- Local Email Sign-Up (Yapay Kayıt) -->
+    <string name="signup_badge">YEREL DEMO KAYIT</string>
+    <string name="signup_title">Frekans\'a Hoş Geldin</string>
+    <string name="signup_subtitle">E-posta adresini gir; asistanın seni adınla karşılasın ve sana özel canlı radyo kanalları önersin.</string>
+    <string name="signup_email_label">E-posta Adresin</string>
+    <string name="signup_email_placeholder">mirac@ornek.com</string>
+    <string name="signup_name_label">Sana Nasıl Seslenelim?</string>
+    <string name="signup_name_preview">E-postandan algılanan isim: %1$s</string>
+    <string name="signup_password_label">Şifre (Yerel, cihaz dışına çıkmaz)</string>
+    <string name="signup_submit">Kayıt Ol ve Başla</string>
+    <string name="signup_error_email">Lütfen geçerli bir e-posta adresi gir.</string>
+    <string name="signup_error_name">Lütfen bir isim gir.</string>
+    <string name="signup_demo_note">Bu kayıt işlemi yalnızca bu cihazda saklanır; gerçek bir sunucuya şifre veya bilgi gönderilmez.</string>
+
+    <!-- Account in Settings -->
+    <string name="account_section_title">Hesap</string>
+    <string name="account_signed_in_as">%1$s (%2$s)</string>
+    <string name="account_sign_out">Çıkış Yap / Hesap Değiştir</string>
+
+    <!-- AI Assistant -->
+    <string name="assistant_title">Radyo Asistanı</string>
+    <string name="assistant_subtitle">Sana sorular sorup ruh haline göre kanal önerir</string>
+    <string name="assistant_placeholder_notice">Örnek yanıt modu · Canlı Gemini yapay zeka için Firebase etkinleştirilmelidir.</string>
+    <string name="assistant_input_placeholder">Cevabını yaz…</string>
+    <string name="assistant_send">Gönder</string>
+    <string name="assistant_restart">Sohbeti yenile</string>
+    <string name="assistant_listen_now">Hemen Dinle</string>
+    <string name="assistant_recommended_label">ÖNERİLEN KANAL</string>
+</resources>
