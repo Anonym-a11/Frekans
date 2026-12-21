@@ -229,8 +229,9 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "Gemini request failed", e)
+            val detail = e.localizedMessage?.takeIf { it.isNotBlank() }
             throw IllegalStateException(
-                e.localizedMessage ?: "Yapay zeka asistanına şu anda ulaşılamıyor.",
+                detail ?: "Yapay zeka asistanına şu anda ulaşılamıyor.",
                 e
             )
         }
@@ -246,21 +247,23 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
             throw IllegalStateException("Yapay zeka yanıtı okunamadı. Lütfen tekrar dene.", e)
         }
 
-        val reply = json.optString("reply").trim()
+        val reply = json.optNonNullString("reply")
             .ifBlank { "Anladım $safeName! Nasıl bir tarz istersin?" }
 
         val quickRepliesArray = json.optJSONArray("quickReplies")
         val quickReplies = buildList {
             if (quickRepliesArray != null) {
                 for (i in 0 until quickRepliesArray.length()) {
-                    val item = quickRepliesArray.optString(i).trim()
-                    if (item.isNotEmpty()) add(item)
+                    if (!quickRepliesArray.isNull(i)) {
+                        val item = quickRepliesArray.optString(i).trim()
+                        if (item.isNotEmpty()) add(item)
+                    }
                 }
             }
         }.take(4)
 
         val ready = json.optBoolean("readyToRecommend", false)
-        val genreId = json.optString("recommendedGenreId").trim().lowercase()
+        val genreId = json.optNonNullString("recommendedGenreId").lowercase()
         val matchedGenre = if (ready && genreId.isNotEmpty()) {
             RadioGenre.entries.firstOrNull { it.id == genreId && it != RadioGenre.ALL }
         } else {
@@ -280,7 +283,7 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
             }
         }
 
-        val reason = json.optString("recommendationReason").trim().ifBlank { null }
+        val reason = json.optNonNullString("recommendationReason").ifBlank { null }
 
         return AssistantTurnResult(
             replyText = reply,
@@ -295,3 +298,8 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
         )
     }
 }
+
+private fun JSONObject.optNonNullString(key: String): String {
+    return if (isNull(key)) "" else optString(key, "").trim()
+}
+
