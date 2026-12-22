@@ -232,12 +232,15 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
             Log.e(TAG, "Gemini request failed (appCheck=$appCheckStatus)", e)
             val detail = e.localizedMessage?.takeIf { it.isNotBlank() }
             val lower = detail.orEmpty().lowercase()
+            val isFirebaseMissing = appCheckStatus == "missing_google_services_config" ||
+                "firebaseapp is not initialized" in lower
             val isAppCheckBlocked = "app check" in lower ||
                 "attestation" in lower ||
                 "placeholder" in lower ||
                 "permission_denied" in lower ||
                 NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(lower) && "403" in lower
             val message = when {
+                isFirebaseMissing -> "Bu APK Firebase yapılandırması (google-services.json) olmadan derlenmiş. Lütfen güncel projeyi GitHub'a tekrar gönderip yeni APK'yı indir."
                 isAppCheckBlocked -> "Bu cihazda yapay zeka erişimi Firebase App Check tarafından engellendi (mod: $appCheckStatus). Hata: ${detail ?: "403"}. Herkese açmak için Firebase Console > App Check bölümünden Firebase AI Logic doğrulamasını kontrol et."
                 detail != null -> detail
                 else -> "Yapay zeka asistanına şu anda ulaşılamıyor."

@@ -23,8 +23,12 @@ var appCheckStatus: String = "uninitialized"
 fun configureAppCheck(context: Context, intent: Intent?) {
     val appContext = context.applicationContext ?: context
     try {
-        if (FirebaseApp.getApps(appContext).isEmpty()) {
-            FirebaseApp.initializeApp(appContext)
+        val firebaseApp = FirebaseApp.getApps(appContext).firstOrNull()
+            ?: FirebaseApp.initializeApp(appContext)
+        if (firebaseApp == null) {
+            appCheckStatus = "missing_google_services_config"
+            Log.e(TAG, "FirebaseApp.initializeApp returned null; google-services.json resources are missing in this APK.")
+            return
         }
 
         val debugToken = if (BuildConfig.DEBUG) intent?.getStringExtra(DEBUG_TOKEN_EXTRA) else null
