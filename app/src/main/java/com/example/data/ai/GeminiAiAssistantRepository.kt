@@ -1,6 +1,7 @@
 package com.example.data.ai
 
 import android.util.Log
+import com.example.firebase.appCheckStatus
 import com.example.model.RadioGenre
 import com.example.model.RadioStation
 import com.google.firebase.Firebase
@@ -228,12 +229,20 @@ class GeminiAiAssistantRepository : AiAssistantRepository {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "Gemini request failed", e)
+            Log.e(TAG, "Gemini request failed (appCheck=$appCheckStatus)", e)
             val detail = e.localizedMessage?.takeIf { it.isNotBlank() }
-            throw IllegalStateException(
-                detail ?: "Yapay zeka asistanına şu anda ulaşılamıyor.",
-                e
-            )
+            val lower = detail.orEmpty().lowercase()
+            val isAppCheckBlocked = "app check" in lower ||
+                "attestation" in lower ||
+                "placeholder" in lower ||
+                "permission_denied" in lower ||
+                NON_TRANSIENT_HTTP_STATUS_REGEX.containsMatchIn(lower) && "403" in lower
+            val message = when {
+                isAppCheckBlocked -> "Bu cihazda yapay zeka erişimi Firebase App Check tarafından engellendi (mod: $appCheckStatus). Hata: ${detail ?: "403"}. Herkese açmak için Firebase Console > App Check bölümünden Firebase AI Logic doğrulamasını kontrol et."
+                detail != null -> detail
+                else -> "Yapay zeka asistanına şu anda ulaşılamıyor."
+            }
+            throw IllegalStateException(message, e)
         }
 
         if (rawJson.isBlank()) {
